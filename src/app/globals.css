@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --gb-canvas: #F7F7F2;
+  --gb-surface: #FFFFFF;
+  --gb-surface-muted: #FAFBF8;
+  --gb-footer: #1E241E;
+
+  --gb-primary: #0B3B24;
+  --gb-primary-hover: #082D1B;
+  --gb-primary-tint: #E6F2EA;
+
+  --gb-text-primary: #141E17;
+  --gb-text-secondary: #5A635C;
+  --gb-text-muted: #758078;
+
+  --gb-border: #E2E5DE;
+  --gb-border-strong: #CBD2C7;
+
+  --gb-success-bg: #E6F2EA;
+  --gb-success-text: #166534;
+  --gb-warning-bg: #FDECE2;
+  --gb-warning-text: #B45309;
+  --gb-danger-bg: #FEE2E2;
+  --gb-danger-text: #DC2626;
+}
+
+@theme inline {
+  --color-canvas: var(--gb-canvas);
+  --color-surface: var(--gb-surface);
+  --color-surface-muted: var(--gb-surface-muted);
+  --color-footer: var(--gb-footer);
+
+  --color-primary: var(--gb-primary);
+  --color-primary-hover: var(--gb-primary-hover);
+  --color-primary-tint: var(--gb-primary-tint);
+
+  --color-ink: var(--gb-text-primary);
+  --color-ink-secondary: var(--gb-text-secondary);
+  --color-ink-muted: var(--gb-text-muted);
+
+  --color-border-subtle: var(--gb-border);
+  --color-border-strong: var(--gb-border-strong);
+
+  --color-success-bg: var(--gb-success-bg);
+  --color-success-text: var(--gb-success-text);
+  --color-warning-bg: var(--gb-warning-bg);
+  --color-warning-text: var(--gb-warning-text);
+  --color-danger-bg: var(--gb-danger-bg);
+  --color-danger-text: var(--gb-danger-text);
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--gb-canvas);
+  color: var(--gb-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
