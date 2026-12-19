@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GreenBasket — Client (Frontend)
 
-## Getting Started
+**Project Name:** GreenBasket — Smart Grocery Marketplace & Delivery System  
+**Live Site URL:** _Pending Phase 9 Vercel Deployment_  
+**Backend Repository:** `../server`
 
-First, run the development server:
+## Purpose
+GreenBasket connects customers with local grocery stores for seamless browsing, cart management, checkout (SSLCommerz & Cash on Delivery), order tracking, and AI-assisted grocery shopping, while providing Store Managers and Platform Admins with real-time operational dashboards.
 
+## Key Features
+- Editorial Figma-aligned storefront (Home hero slider, Shop with advanced search/filter/pagination, Auth-gated Product Details).
+- Role-based dashboards for **Customer**, **Store Manager**, and **Admin** with Recharts visualizations.
+- Secure authentication (Email/Password, Google OAuth, Forgot Password, persistent HttpOnly sessions).
+- Multi-store shopping cart, delivery validation, and SSLCommerz / Cash on Delivery checkout.
+- Gemini AI Grocery Assistant drawer for product recommendations, alternatives, meal ideas, and weekly lists.
+- Responsive layouts for desktop, tablet, and mobile with loading skeletons, empty states, and error boundaries.
+
+## Key npm Packages Used
+- `next`, `react`, `react-dom`, `typescript`
+- `tailwindcss`, `clsx`, `tailwind-merge`
+- `@tanstack/react-query`, `zustand`
+- `react-hook-form`, `@hookform/resolvers`, `zod`
+- `framer-motion`, `lucide-react`, `recharts`, `sonner`
+
+## Environment Variables (`.env.local`)
+Copy `.env.example` to `.env.local` and configure:
+- `NEXT_PUBLIC_API_URL`
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID`
+- `NEXT_PUBLIC_APP_NAME`
+
+## Development Commands
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
