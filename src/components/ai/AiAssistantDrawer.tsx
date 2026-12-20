@@ -13,7 +13,7 @@ interface ChatMessage {
 }
 
 const SUGGESTED_PROMPTS = [
-  "Plan a healthy weekly grocery list under $40",
+  "Plan a healthy weekly grocery list under ৳1500",
   "What ingredients do I need for avocado toast?",
   "Suggest alternatives if baby spinach is low in stock",
 ];

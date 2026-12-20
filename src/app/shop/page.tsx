@@ -132,7 +132,7 @@ function ShopContent() {
                 setMaxPrice(e.target.value);
                 setPage(1);
               }}
-              placeholder="Max $ price"
+              placeholder="Max ৳ price"
               aria-label="Maximum price"
               className="h-10 w-32 rounded-full border border-[var(--gb-border)] bg-[var(--gb-surface)] px-3.5 text-sm text-[var(--gb-text-primary)] placeholder:text-[var(--gb-text-muted)] focus:border-[var(--gb-primary)] focus:outline-none"
             />
