@@ -7,7 +7,7 @@ import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { apiFetch } from "@/lib/api";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatPaymentStatus } from "@/lib/utils";
 import type { AdminTransactionRow, ApiResponse } from "@/types";
 
 const STATUS_FILTERS = ["ALL", "PAID", "UNPAID", "INITIATED", "FAILED", "CANCELLED"] as const;
@@ -108,7 +108,7 @@ export default function AdminTransactionsPage() {
                               : "warning"
                         }
                       >
-                        {tx.paymentStatus}
+                        {formatPaymentStatus(tx.paymentStatus)}
                       </Badge>
                     </td>
                   </tr>

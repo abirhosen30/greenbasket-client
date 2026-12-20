@@ -14,3 +14,23 @@ export function cn(...inputs: ClassValue[]): string {
 export function formatCurrency(amount: number): string {
   return `৳${amount.toFixed(2)}`;
 }
+
+/**
+ * Formats backend payment status enums into clean UI labels.
+ */
+export function formatPaymentStatus(status?: string | null): string {
+  switch ((status || "").toUpperCase()) {
+    case "PAID":
+      return "Paid";
+    case "UNPAID":
+      return "Unpaid";
+    case "FAILED":
+      return "Failed";
+    case "CANCELLED":
+      return "Cancelled";
+    case "INITIATED":
+      return "Pending";
+    default:
+      return status || "Unknown";
+  }
+}

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { apiFetch } from "@/lib/api";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { ApiResponse, Order } from "@/types";
 
@@ -139,8 +139,16 @@ export default function CustomerDashboardPage() {
                         {formatCurrency(ord.totalAmount)}
                       </td>
                       <td className="py-3 pr-4">
-                        <Badge variant={ord.paymentStatus === "PAID" ? "success" : "warning"}>
-                          {ord.paymentStatus}
+                        <Badge
+                          variant={
+                            ord.paymentStatus === "PAID"
+                              ? "success"
+                              : ord.paymentStatus === "FAILED" || ord.paymentStatus === "CANCELLED"
+                                ? "danger"
+                                : "warning"
+                          }
+                        >
+                          {formatPaymentStatus(ord.paymentStatus)}
                         </Badge>
                       </td>
                       <td className="py-3">

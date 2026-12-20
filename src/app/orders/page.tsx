@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ConfirmDialog } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
 import type { ApiResponse, Order } from "@/types";
 
 export default function CustomerOrdersPage() {
@@ -97,8 +97,16 @@ export default function CustomerOrdersPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant={ord.paymentStatus === "PAID" ? "success" : "warning"}>
-                        {ord.paymentMethod}: {ord.paymentStatus}
+                      <Badge
+                        variant={
+                          ord.paymentStatus === "PAID"
+                            ? "success"
+                            : ord.paymentStatus === "FAILED" || ord.paymentStatus === "CANCELLED"
+                              ? "danger"
+                              : "warning"
+                        }
+                      >
+                        {ord.paymentMethod}: {formatPaymentStatus(ord.paymentStatus)}
                       </Badge>
                       <Badge
                         variant={

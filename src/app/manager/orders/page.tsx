@@ -7,7 +7,7 @@ import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { apiFetch } from "@/lib/api";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
 import type { ApiResponse, Order, OrderStatus } from "@/types";
 
 const ORDER_STATUS_OPTIONS: Array<{ value: OrderStatus; label: string }> = [
@@ -100,8 +100,16 @@ export default function ManagerOrdersPage() {
                       {formatCurrency(ord.totalAmount)}
                     </td>
                     <td className="px-4 py-3">
-                      <Badge variant={ord.paymentStatus === "PAID" ? "success" : "warning"}>
-                        {ord.paymentStatus}
+                      <Badge
+                        variant={
+                          ord.paymentStatus === "PAID"
+                            ? "success"
+                            : ord.paymentStatus === "FAILED" || ord.paymentStatus === "CANCELLED"
+                              ? "danger"
+                              : "warning"
+                        }
+                      >
+                        {formatPaymentStatus(ord.paymentStatus)}
                       </Badge>
                     </td>
                     <td className="px-4 py-3">
