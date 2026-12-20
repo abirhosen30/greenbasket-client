@@ -118,19 +118,19 @@ export default function RegisterPage() {
                   type="button"
                   onClick={() => setValue("role", "CUSTOMER")}
                   className={cn(
-                    "rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "rounded-full py-2 px-2 text-xs font-semibold transition-colors cursor-pointer",
                     selectedRole === "CUSTOMER"
                       ? "bg-[var(--gb-primary)] text-white"
                       : "text-[var(--gb-text-secondary)]"
                   )}
                 >
-                  Normal User (Customer)
+                  Customer
                 </button>
                 <button
                   type="button"
                   onClick={() => setValue("role", "MANAGER")}
                   className={cn(
-                    "rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer",
+                    "rounded-full py-2 px-2 text-xs font-semibold transition-colors cursor-pointer",
                     selectedRole === "MANAGER"
                       ? "bg-[var(--gb-primary)] text-white"
                       : "text-[var(--gb-text-secondary)]"
