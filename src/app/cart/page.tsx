@@ -99,7 +99,7 @@ export default function CartAndCheckoutPage() {
 
       await refetchCart();
       toast.success("Order placed with Cash on Delivery!");
-      router.push(`/success?tranId=${encodeURIComponent(res.data.tranId)}`);
+      router.push(`/payment/success?tranId=${encodeURIComponent(res.data.tranId)}`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Checkout failed");
     } finally {
