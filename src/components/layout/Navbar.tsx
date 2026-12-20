@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Button } from "@/components/ui/Button";
 import { useCart } from "@/hooks/useCart";
 import { apiFetch } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -102,15 +101,17 @@ export function Navbar() {
 
           {!user ? (
             <div className="hidden md:flex items-center gap-2">
-              <Link href="/login">
-                <Button variant="outline" size="sm">
-                  Login
-                </Button>
+              <Link
+                href="/login"
+                className="inline-flex h-8 items-center justify-center rounded-full border border-[var(--gb-border-strong)] bg-[var(--gb-surface)] px-3.5 text-xs font-medium text-[var(--gb-text-primary)] transition-colors hover:bg-[var(--gb-surface-muted)]"
+              >
+                Login
               </Link>
-              <Link href="/register">
-                <Button variant="primary" size="sm">
-                  Register
-                </Button>
+              <Link
+                href="/register"
+                className="inline-flex h-8 items-center justify-center rounded-full bg-[var(--gb-primary)] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[var(--gb-primary-hover)]"
+              >
+                Register
               </Link>
             </div>
           ) : (
@@ -203,15 +204,19 @@ export function Navbar() {
 
           {!user ? (
             <div className="flex gap-2 pt-2">
-              <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                <Button variant="outline" className="w-full">
-                  Login
-                </Button>
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-full border border-[var(--gb-border-strong)] bg-[var(--gb-surface)] px-5 text-sm font-medium text-[var(--gb-text-primary)] hover:bg-[var(--gb-surface-muted)]"
+              >
+                Login
               </Link>
-              <Link href="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                <Button variant="primary" className="w-full">
-                  Register
-                </Button>
+              <Link
+                href="/register"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[var(--gb-primary)] px-5 text-sm font-medium text-white hover:bg-[var(--gb-primary-hover)]"
+              >
+                Register
               </Link>
             </div>
           ) : (
