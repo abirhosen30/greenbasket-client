@@ -35,6 +35,18 @@ export default function CustomerOrdersPage() {
     onError: (err) => toast.error(err instanceof Error ? err.message : "Could not cancel order"),
   });
 
+  const handleRetryPayment = async (tranId: string) => {
+    try {
+      const res = await apiFetch<ApiResponse<{ gatewayPageUrl: string }>>("/payments/init", {
+        method: "POST",
+        body: { tranId },
+      });
+      window.location.assign(res.data.gatewayPageUrl);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not initialize payment");
+    }
+  };
+
   const orders = ordersQuery.data ?? [];
 
   return (
@@ -119,15 +131,29 @@ export default function CustomerOrdersPage() {
                     <div className="text-sm font-semibold tabular-nums">
                       Total: <span className="font-mono">{formatCurrency(ord.totalAmount)}</span>
                     </div>
-                    {canCancel ? (
-                      <Button
-                        variant="danger"
-                        size="sm"
-                        onClick={() => setCancelTarget(ord)}
-                      >
-                        Cancel Order
-                      </Button>
-                    ) : null}
+                    <div className="flex items-center gap-2">
+                      {ord.paymentMethod === "SSLCOMMERZ" &&
+                      ord.paymentStatus === "UNPAID" &&
+                      ord.orderStatus !== "CANCELLED" &&
+                      ord.transactionId ? (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          onClick={() => handleRetryPayment(ord.transactionId!)}
+                        >
+                          Pay Now
+                        </Button>
+                      ) : null}
+                      {canCancel ? (
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => setCancelTarget(ord)}
+                        >
+                          Cancel Order
+                        </Button>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               );
