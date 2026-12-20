@@ -21,8 +21,10 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "GreenBasket";
+
 export const metadata: Metadata = {
-  title: "GreenBasket — Smart Grocery Marketplace & Delivery System",
+  title: `${appName} — Smart Grocery Marketplace & Delivery System`,
   description:
     "Farm-fresh groceries from trusted local stores, delivered to your door with smart AI shopping assistance.",
 };

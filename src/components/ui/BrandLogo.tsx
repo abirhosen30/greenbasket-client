@@ -9,6 +9,8 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ href = "/", inverted = false, className }: BrandLogoProps) {
+  const appName = process.env.NEXT_PUBLIC_APP_NAME || "GreenBasket";
+
   return (
     <Link
       href={href}
@@ -30,7 +32,7 @@ export function BrandLogo({ href = "/", inverted = false, className }: BrandLogo
           inverted ? "text-white" : "text-[var(--gb-text-primary)]"
         )}
       >
-        GreenBasket
+        {appName}
       </span>
     </Link>
   );
