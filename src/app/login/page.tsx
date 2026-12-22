@@ -19,10 +19,18 @@ import type { ApiResponse, User } from "@/types";
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
   password: z.string().min(1, "Password is required"),
-  rememberMe: z.boolean().optional(),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
+
+function isSafeInternalRedirect(target: string | null): target is string {
+  return Boolean(
+    target &&
+      target.startsWith("/") &&
+      !target.startsWith("//") &&
+      !target.startsWith("/\\")
+  );
+}
 
 function LoginContent() {
   const router = useRouter();
@@ -37,13 +45,13 @@ function LoginContent() {
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: "", password: "", rememberMe: true },
+    defaultValues: { email: "", password: "" },
   });
 
   const navigateAfterLogin = (user: User) => {
     setUser(user);
     setHydrated(true);
-    if (redirectTarget && redirectTarget.startsWith("/")) {
+    if (isSafeInternalRedirect(redirectTarget)) {
       router.push(redirectTarget);
       return;
     }
@@ -127,15 +135,6 @@ function LoginContent() {
                 {...register("password")}
               />
             </div>
-
-            <label className="flex items-center gap-2 text-xs text-[var(--gb-text-secondary)] cursor-pointer">
-              <input
-                type="checkbox"
-                className="accent-[var(--gb-primary)]"
-                {...register("rememberMe")}
-              />
-              Keep me signed in
-            </label>
 
             <Button type="submit" variant="primary" size="lg" isLoading={isSubmitting} className="w-full">
               Sign In
