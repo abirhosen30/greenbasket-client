@@ -6,6 +6,7 @@ import { MANAGER_NAV } from "@/app/manager/page";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
 import type { ApiResponse, Order, OrderStatus } from "@/types";
@@ -63,6 +64,16 @@ export default function ManagerOrdersPage() {
 
         {ordersQuery.isLoading ? (
           <div className="text-sm text-[var(--gb-text-secondary)]">Loading store orders...</div>
+        ) : ordersQuery.isError ? (
+          <ErrorState
+            title="Failed to load store orders"
+            message={
+              ordersQuery.error instanceof Error
+                ? ordersQuery.error.message
+                : "Could not fetch incoming store orders."
+            }
+            onRetry={() => void ordersQuery.refetch()}
+          />
         ) : orders.length === 0 ? (
           <EmptyState
             title="No incoming orders yet"

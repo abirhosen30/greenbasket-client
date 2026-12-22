@@ -11,6 +11,7 @@ import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { Input } from "@/components/ui/Input";
 import { ConfirmDialog, Modal } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
@@ -106,6 +107,16 @@ export default function ManagerStorePage() {
 
         {productsQuery.isLoading ? (
           <div className="text-sm text-[var(--gb-text-secondary)]">Loading store inventory...</div>
+        ) : productsQuery.isError ? (
+          <ErrorState
+            title="Failed to load store inventory"
+            message={
+              productsQuery.error instanceof Error
+                ? productsQuery.error.message
+                : "Could not fetch your store products."
+            }
+            onRetry={() => void productsQuery.refetch()}
+          />
         ) : products.length === 0 ? (
           <EmptyState
             title="No products in your store yet"

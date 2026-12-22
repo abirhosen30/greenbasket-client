@@ -6,6 +6,7 @@ import { ADMIN_NAV } from "@/app/admin/page";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { apiFetch } from "@/lib/api";
 import { cn, formatCurrency, formatPaymentStatus } from "@/lib/utils";
 import type { AdminTransactionRow, ApiResponse } from "@/types";
@@ -65,6 +66,16 @@ export default function AdminTransactionsPage() {
 
         {txQuery.isLoading ? (
           <div className="text-sm text-[var(--gb-text-secondary)]">Loading transactions...</div>
+        ) : txQuery.isError ? (
+          <ErrorState
+            title="Failed to load transactions"
+            message={
+              txQuery.error instanceof Error
+                ? txQuery.error.message
+                : "Could not fetch payment transactions."
+            }
+            onRetry={() => void txQuery.refetch()}
+          />
         ) : transactions.length === 0 ? (
           <EmptyState
             title="No payment transactions found"

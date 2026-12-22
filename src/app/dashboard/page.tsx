@@ -7,6 +7,7 @@ import { DashboardShell, PortalNavItem } from "@/components/layout/DashboardShel
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
@@ -59,118 +60,130 @@ export default function CustomerDashboardPage() {
           </Link>
         </div>
 
-        {/* KPI Grid */}
+        {/* KPI Grid & Recent Orders */}
         {overviewQuery.isLoading ? (
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, i) => (
               <Skeleton key={i} className="h-24 rounded-2xl" />
             ))}
           </div>
+        ) : overviewQuery.isError ? (
+          <ErrorState
+            title="Failed to load dashboard overview"
+            message={
+              overviewQuery.error instanceof Error
+                ? overviewQuery.error.message
+                : "Could not fetch your order statistics."
+            }
+            onRetry={() => void overviewQuery.refetch()}
+          />
         ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {[
-              { label: "Total Orders", value: stats?.totalOrders ?? 0 },
-              { label: "Pending Orders", value: stats?.pendingOrders ?? 0 },
-              { label: "Completed Orders", value: stats?.completedOrders ?? 0 },
-              { label: "Cancelled Orders", value: stats?.cancelledOrders ?? 0 },
-            ].map((kpi) => (
-              <div
-                key={kpi.label}
-                className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5"
-              >
-                <p className="text-xs font-medium text-[var(--gb-text-secondary)]">{kpi.label}</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-[var(--gb-text-primary)] tabular-nums">
-                  {kpi.value}
-                </p>
+          <>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {[
+                { label: "Total Orders", value: stats?.totalOrders ?? 0 },
+                { label: "Pending Orders", value: stats?.pendingOrders ?? 0 },
+                { label: "Completed Orders", value: stats?.completedOrders ?? 0 },
+                { label: "Cancelled Orders", value: stats?.cancelledOrders ?? 0 },
+              ].map((kpi) => (
+                <div
+                  key={kpi.label}
+                  className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5"
+                >
+                  <p className="text-xs font-medium text-[var(--gb-text-secondary)]">{kpi.label}</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold text-[var(--gb-text-primary)] tabular-nums">
+                    {kpi.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Recent Orders */}
+            <div className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-xl font-semibold text-[var(--gb-text-primary)]">
+                  Recent Orders
+                </h2>
+                <Link href="/orders" className="text-xs font-medium text-[var(--gb-primary)] hover:underline">
+                  View all orders &rarr;
+                </Link>
               </div>
-            ))}
-          </div>
+
+              {(stats?.recentOrders.length ?? 0) === 0 ? (
+                <div className="mt-5">
+                  <EmptyState
+                    title="No orders placed yet"
+                    description="Once you place an order, you can track its status here."
+                    action={
+                      <Link href="/shop">
+                        <Button variant="primary" size="sm">
+                          Shop Now
+                        </Button>
+                      </Link>
+                    }
+                  />
+                </div>
+              ) : (
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--gb-border)] text-xs text-[var(--gb-text-secondary)]">
+                        <th className="py-2.5 pr-4">Order #</th>
+                        <th className="py-2.5 pr-4">Store</th>
+                        <th className="py-2.5 pr-4">Date</th>
+                        <th className="py-2.5 pr-4">Total</th>
+                        <th className="py-2.5 pr-4">Payment</th>
+                        <th className="py-2.5">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--gb-border)]">
+                      {stats!.recentOrders.map((ord) => (
+                        <tr key={ord._id}>
+                          <td className="py-3 pr-4 font-mono text-xs font-semibold">
+                            {ord.orderNumber}
+                          </td>
+                          <td className="py-3 pr-4">{ord.storeName}</td>
+                          <td className="py-3 pr-4 text-xs text-[var(--gb-text-secondary)]">
+                            {new Date(ord.createdAt).toLocaleDateString()}
+                          </td>
+                          <td className="py-3 pr-4 font-mono tabular-nums">
+                            {formatCurrency(ord.totalAmount)}
+                          </td>
+                          <td className="py-3 pr-4">
+                            <Badge
+                              variant={
+                                ord.paymentStatus === "PAID"
+                                  ? "success"
+                                  : ord.paymentStatus === "FAILED" || ord.paymentStatus === "CANCELLED"
+                                    ? "danger"
+                                    : "warning"
+                              }
+                            >
+                              {formatPaymentStatus(ord.paymentStatus)}
+                            </Badge>
+                          </td>
+                          <td className="py-3">
+                            <Badge
+                              variant={
+                                ord.orderStatus === "DELIVERED"
+                                  ? "success"
+                                  : ord.orderStatus === "CANCELLED"
+                                    ? "danger"
+                                    : "warning"
+                              }
+                            >
+                              {ord.orderStatus.replace(/_/g, " ")}
+                            </Badge>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </>
         )}
-
-        {/* Recent Orders */}
-        <div className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-serif text-xl font-semibold text-[var(--gb-text-primary)]">
-              Recent Orders
-            </h2>
-            <Link href="/orders" className="text-xs font-medium text-[var(--gb-primary)] hover:underline">
-              View all orders &rarr;
-            </Link>
-          </div>
-
-          {(stats?.recentOrders.length ?? 0) === 0 ? (
-            <div className="mt-5">
-              <EmptyState
-                title="No orders placed yet"
-                description="Once you place an order, you can track its status here."
-                action={
-                  <Link href="/shop">
-                    <Button variant="primary" size="sm">
-                      Shop Now
-                    </Button>
-                  </Link>
-                }
-              />
-            </div>
-          ) : (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[var(--gb-border)] text-xs text-[var(--gb-text-secondary)]">
-                    <th className="py-2.5 pr-4">Order #</th>
-                    <th className="py-2.5 pr-4">Store</th>
-                    <th className="py-2.5 pr-4">Date</th>
-                    <th className="py-2.5 pr-4">Total</th>
-                    <th className="py-2.5 pr-4">Payment</th>
-                    <th className="py-2.5">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--gb-border)]">
-                  {stats!.recentOrders.map((ord) => (
-                    <tr key={ord._id}>
-                      <td className="py-3 pr-4 font-mono text-xs font-semibold">
-                        {ord.orderNumber}
-                      </td>
-                      <td className="py-3 pr-4">{ord.storeName}</td>
-                      <td className="py-3 pr-4 text-xs text-[var(--gb-text-secondary)]">
-                        {new Date(ord.createdAt).toLocaleDateString()}
-                      </td>
-                      <td className="py-3 pr-4 font-mono tabular-nums">
-                        {formatCurrency(ord.totalAmount)}
-                      </td>
-                      <td className="py-3 pr-4">
-                        <Badge
-                          variant={
-                            ord.paymentStatus === "PAID"
-                              ? "success"
-                              : ord.paymentStatus === "FAILED" || ord.paymentStatus === "CANCELLED"
-                                ? "danger"
-                                : "warning"
-                          }
-                        >
-                          {formatPaymentStatus(ord.paymentStatus)}
-                        </Badge>
-                      </td>
-                      <td className="py-3">
-                        <Badge
-                          variant={
-                            ord.orderStatus === "DELIVERED"
-                              ? "success"
-                              : ord.orderStatus === "CANCELLED"
-                                ? "danger"
-                                : "warning"
-                          }
-                        >
-                          {ord.orderStatus.replace(/_/g, " ")}
-                        </Badge>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
       </div>
     </DashboardShell>
   );

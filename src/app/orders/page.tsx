@@ -9,6 +9,7 @@ import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { ConfirmDialog } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
@@ -67,6 +68,16 @@ export default function CustomerOrdersPage() {
 
         {ordersQuery.isLoading ? (
           <div className="text-sm text-[var(--gb-text-secondary)]">Loading your orders...</div>
+        ) : ordersQuery.isError ? (
+          <ErrorState
+            title="Failed to load your orders"
+            message={
+              ordersQuery.error instanceof Error
+                ? ordersQuery.error.message
+                : "Could not fetch your order history."
+            }
+            onRetry={() => void ordersQuery.refetch()}
+          />
         ) : orders.length === 0 ? (
           <EmptyState
             title="No orders have been placed"

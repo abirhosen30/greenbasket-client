@@ -7,6 +7,7 @@ import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { apiFetch } from "@/lib/api";
 import type { AdminManagerRow, ApiResponse } from "@/types";
 
@@ -52,6 +53,16 @@ export default function AdminManagersPage() {
 
         {managersQuery.isLoading ? (
           <div className="text-sm text-[var(--gb-text-secondary)]">Loading managers...</div>
+        ) : managersQuery.isError ? (
+          <ErrorState
+            title="Failed to load store managers"
+            message={
+              managersQuery.error instanceof Error
+                ? managersQuery.error.message
+                : "Could not fetch registered store managers."
+            }
+            onRetry={() => void managersQuery.refetch()}
+          />
         ) : managers.length === 0 ? (
           <EmptyState
             title="No store managers registered"

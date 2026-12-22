@@ -20,6 +20,7 @@ import {
 } from "recharts";
 import { DashboardShell, PortalNavItem } from "@/components/layout/DashboardShell";
 import { Button } from "@/components/ui/Button";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
@@ -86,53 +87,65 @@ export default function ManagerOverviewPage() {
               <Skeleton key={i} className="h-24 rounded-2xl" />
             ))}
           </div>
+        ) : analyticsQuery.isError ? (
+          <ErrorState
+            title="Failed to load store analytics"
+            message={
+              analyticsQuery.error instanceof Error
+                ? analyticsQuery.error.message
+                : "Could not fetch store overview metrics."
+            }
+            onRetry={() => void analyticsQuery.refetch()}
+          />
         ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {[
-              { label: "Total Products", value: stats?.totalProducts ?? 0 },
-              { label: "Available Products", value: stats?.availableProducts ?? 0 },
-              { label: "Low Stock Products", value: stats?.lowStockProducts ?? 0 },
-              { label: "Out of Stock", value: stats?.outOfStockProducts ?? 0 },
-              { label: "Total Orders", value: stats?.totalOrders ?? 0 },
-              { label: "Pending Orders", value: stats?.pendingOrders ?? 0 },
-              { label: "Completed Orders", value: stats?.completedOrders ?? 0 },
-              { label: "Total Sales", value: formatCurrency(stats?.totalSales ?? 0) },
-            ].map((kpi) => (
-              <div
-                key={kpi.label}
-                className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5"
-              >
-                <p className="text-xs font-medium text-[var(--gb-text-secondary)]">{kpi.label}</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-[var(--gb-text-primary)] tabular-nums">
-                  {kpi.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
+          <>
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {[
+                { label: "Total Products", value: stats?.totalProducts ?? 0 },
+                { label: "Available Products", value: stats?.availableProducts ?? 0 },
+                { label: "Low Stock Products", value: stats?.lowStockProducts ?? 0 },
+                { label: "Out of Stock", value: stats?.outOfStockProducts ?? 0 },
+                { label: "Total Orders", value: stats?.totalOrders ?? 0 },
+                { label: "Pending Orders", value: stats?.pendingOrders ?? 0 },
+                { label: "Completed Orders", value: stats?.completedOrders ?? 0 },
+                { label: "Total Sales", value: formatCurrency(stats?.totalSales ?? 0) },
+              ].map((kpi) => (
+                <div
+                  key={kpi.label}
+                  className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5"
+                >
+                  <p className="text-xs font-medium text-[var(--gb-text-secondary)]">{kpi.label}</p>
+                  <p className="mt-2 font-mono text-2xl font-semibold text-[var(--gb-text-primary)] tabular-nums">
+                    {kpi.value}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-        <div className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5">
-          <h2 className="font-serif text-xl font-semibold text-[var(--gb-text-primary)]">
-            Store Sales Trend
-          </h2>
-          <div className="mt-4 h-72 w-full">
-            {(stats?.salesSeries?.length ?? 0) === 0 ? (
-              <div className="flex h-full items-center justify-center text-sm text-[var(--gb-text-secondary)]">
-                Sales data will appear as orders are placed.
+            <div className="rounded-2xl border border-[var(--gb-border)] bg-[var(--gb-surface)] p-5">
+              <h2 className="font-serif text-xl font-semibold text-[var(--gb-text-primary)]">
+                Store Sales Trend
+              </h2>
+              <div className="mt-4 h-72 w-full">
+                {(stats?.salesSeries?.length ?? 0) === 0 ? (
+                  <div className="flex h-full items-center justify-center text-sm text-[var(--gb-text-secondary)]">
+                    Sales data will appear as orders are placed.
+                  </div>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={stats!.salesSeries}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E5DE" />
+                      <XAxis dataKey="date" tick={{ fontSize: 12 }} />
+                      <YAxis tick={{ fontSize: 12 }} />
+                      <Tooltip />
+                      <Bar dataKey="sales" fill="#0B3B24" radius={[6, 6, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                )}
               </div>
-            ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={stats!.salesSeries}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E5DE" />
-                  <XAxis dataKey="date" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 12 }} />
-                  <Tooltip />
-                  <Bar dataKey="sales" fill="#0B3B24" radius={[6, 6, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            )}
-          </div>
-        </div>
+            </div>
+          </>
+        )}
       </div>
     </DashboardShell>
   );
