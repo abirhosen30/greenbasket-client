@@ -2,6 +2,7 @@
 
 import { Bot, Send, Sparkles, X } from "lucide-react";
 import * as React from "react";
+import { AiMarkdown } from "@/components/ai/AiMarkdown";
 import { Button } from "@/components/ui/Button";
 import { apiFetch } from "@/lib/api";
 import { useCartUiStore } from "@/store/useCartUiStore";
@@ -79,7 +80,7 @@ export function AiAssistantDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/35 backdrop-blur-[1px]">
-      <div className="flex h-full w-full max-w-md flex-col border-l border-[var(--gb-border)] bg-[var(--gb-canvas)] shadow-2xl">
+      <div className="flex h-full w-full max-w-lg flex-col border-l border-[var(--gb-border)] bg-[var(--gb-canvas)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-[var(--gb-border)] bg-[var(--gb-primary)] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15">
@@ -107,13 +108,13 @@ export function AiAssistantDrawer() {
               className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
             >
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.role === "user"
-                    ? "bg-[var(--gb-primary)] text-white"
+                    ? "bg-[var(--gb-primary)] text-white whitespace-pre-wrap"
                     : "border border-[var(--gb-border)] bg-[var(--gb-surface)] text-[var(--gb-text-primary)]"
                 }`}
               >
-                {msg.content}
+                {msg.role === "user" ? msg.content : <AiMarkdown content={msg.content} />}
               </div>
             </div>
           ))}
