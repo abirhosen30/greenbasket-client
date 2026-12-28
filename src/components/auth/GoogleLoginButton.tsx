@@ -5,6 +5,7 @@ import * as React from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import type { ApiResponse, User } from "@/types";
 
 declare global {
@@ -70,12 +71,16 @@ export function GoogleLoginButton({ onSuccess }: GoogleLoginButtonProps) {
           if (!response.credential) {
             throw new Error("Google sign-in was cancelled");
           }
-          const res = await apiFetch<ApiResponse<{ user: User }>>("/auth/google", {
-            method: "POST",
-            body: { idToken: response.credential },
+          const { error } = await authClient.signIn.social({
+            provider: "google",
+            idToken: { token: response.credential },
           });
-          toast.success(`Welcome, ${res.data.user.name}`);
-          onSuccessRef.current(res.data.user);
+          if (error) {
+            throw new Error(error.message || "Google login failed");
+          }
+          const res = await apiFetch<ApiResponse<User>>("/auth/me");
+          toast.success(`Welcome, ${res.data.name}`);
+          onSuccessRef.current(res.data);
         } catch (err) {
           toast.error(err instanceof Error ? err.message : "Google login failed");
         } finally {

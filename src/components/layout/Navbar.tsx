@@ -7,7 +7,7 @@ import * as React from "react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useCart } from "@/hooks/useCart";
-import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useCartUiStore } from "@/store/useCartUiStore";
@@ -33,7 +33,7 @@ export function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await apiFetch("/auth/logout", { method: "POST" });
+      await authClient.signOut();
     } catch {
       // Clear local auth state even if network call fails
     }

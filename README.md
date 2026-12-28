@@ -1,9 +1,9 @@
 # GreenBasket — Client (Frontend)
 
 **Project Name:** GreenBasket — Smart Grocery Marketplace & Delivery System  
-**Live Site URL:** _Add your deployed Vercel URL here after deployment_  
-**Client GitHub Repository:** _Add `greenbasket-client` GitHub URL_  
-**Server GitHub Repository:** _Add `greenbasket-server` GitHub URL_
+**Live Site URL:** https://greenbasket-client-ashen.vercel.app  
+**Client GitHub Repository:** https://github.com/abirhosen30/greenbasket-client  
+**Server GitHub Repository:** https://github.com/abirhosen30/greenbasket-server
 
 ## Purpose
 GreenBasket connects customers with local grocery stores for seamless browsing, cart management, checkout (SSLCommerz & Cash on Delivery), order tracking, and AI-assisted grocery shopping, while providing Store Managers and Platform Admins with real-time operational dashboards.

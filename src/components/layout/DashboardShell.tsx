@@ -7,7 +7,7 @@ import * as React from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/Badge";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useCartUiStore } from "@/store/useCartUiStore";
@@ -54,7 +54,7 @@ export function DashboardShell({
 
   const handleLogout = async () => {
     try {
-      await apiFetch("/auth/logout", { method: "POST" });
+      await authClient.signOut();
     } catch {
       // ignore
     }

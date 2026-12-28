@@ -12,10 +12,10 @@ import { GoogleLoginButton } from "@/components/auth/GoogleLoginButton";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/useAuthStore";
-import type { ApiResponse, User } from "@/types";
+import type { User } from "@/types";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, "Full name must be at least 2 characters"),
@@ -64,10 +64,21 @@ export default function RegisterPage() {
 
   const onSubmit = async (values: RegisterValues) => {
     try {
-      await apiFetch<ApiResponse<{ user: User }>>("/auth/register", {
-        method: "POST",
-        body: values,
-      });
+      const signUpPayload = {
+        name: values.name,
+        email: values.email,
+        password: values.password,
+        image: values.photoUrl?.trim() || undefined,
+        role: values.role,
+        storeName: values.role === "MANAGER" ? values.storeName?.trim() || undefined : undefined,
+      } as Parameters<typeof authClient.signUp.email>[0];
+
+      const { error } = await authClient.signUp.email(signUpPayload);
+      if (error) {
+        toast.error(error.message || "Registration failed");
+        return;
+      }
+      await authClient.signOut().catch(() => undefined);
       toast.success("Account created! Please sign in.");
       router.push("/login");
     } catch (err) {

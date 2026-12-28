@@ -13,6 +13,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { ApiResponse, User } from "@/types";
 
@@ -66,12 +67,17 @@ function LoginContent() {
 
   const onSubmit = async (values: LoginValues) => {
     try {
-      const res = await apiFetch<ApiResponse<{ user: User }>>("/auth/login", {
-        method: "POST",
-        body: { email: values.email, password: values.password },
+      const { error } = await authClient.signIn.email({
+        email: values.email,
+        password: values.password,
       });
-      toast.success(`Welcome back, ${res.data.user.name}`);
-      navigateAfterLogin(res.data.user);
+      if (error) {
+        toast.error(error.message || "Invalid email or password");
+        return;
+      }
+      const res = await apiFetch<ApiResponse<User>>("/auth/me");
+      toast.success(`Welcome back, ${res.data.name}`);
+      navigateAfterLogin(res.data);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Invalid email or password");
     }

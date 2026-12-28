@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as React from "react";
 import { Toaster } from "sonner";
 import { apiFetch } from "@/lib/api";
+import { authClient } from "@/lib/auth-client";
 import { useAuthStore } from "@/store/useAuthStore";
 import type { ApiResponse, User } from "@/types";
 
@@ -13,9 +14,15 @@ function AuthHydrator({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     let active = true;
-    apiFetch<ApiResponse<User>>("/auth/me")
-      .then((res) => {
-        if (active) setUser(res.data);
+    authClient
+      .getSession()
+      .then(async (sessionRes) => {
+        if (!sessionRes?.data?.session) {
+          if (active) setUser(null);
+          return;
+        }
+        const meRes = await apiFetch<ApiResponse<User>>("/auth/me");
+        if (active) setUser(meRes.data);
       })
       .catch(() => {
         if (active) setUser(null);
