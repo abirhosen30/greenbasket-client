@@ -5,8 +5,10 @@ import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/Button";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export default function PaymentFailPage() {
+  const user = useAuthStore((s) => s.user);
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
@@ -28,6 +30,13 @@ export default function PaymentFailPage() {
             <Link href="/shop">
               <Button variant="outline">Browse Shop</Button>
             </Link>
+            {user?.role === "ADMIN" || user?.role === "MANAGER" ? (
+              <Link href={user.role === "ADMIN" ? "/admin" : "/manager"}>
+                <Button variant="outline">
+                  Back to {user.role === "ADMIN" ? "Admin" : "Manager"} Dashboard
+                </Button>
+              </Link>
+            ) : null}
           </div>
         </div>
       </main>

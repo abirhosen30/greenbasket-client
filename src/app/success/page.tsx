@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
+import { useAuthStore } from "@/store/useAuthStore";
 import type { ApiResponse } from "@/types";
 
 interface VerifiedPayment {
@@ -29,6 +30,7 @@ interface VerifiedPayment {
 }
 
 function SuccessContent() {
+  const user = useAuthStore((s) => s.user);
   const params = useSearchParams();
   const tranId = params.get("tranId") || "";
   const queryClient = useQueryClient();
@@ -163,8 +165,17 @@ function SuccessContent() {
         )}
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          {user?.role === "ADMIN" || user?.role === "MANAGER" ? (
+            <Link href={user.role === "ADMIN" ? "/admin" : "/manager"}>
+              <Button variant="primary">
+                Back to {user.role === "ADMIN" ? "Admin" : "Manager"} Dashboard
+              </Button>
+            </Link>
+          ) : null}
           <Link href="/orders">
-            <Button variant="primary">View My Orders</Button>
+            <Button variant={user?.role === "ADMIN" || user?.role === "MANAGER" ? "outline" : "primary"}>
+              View My Orders
+            </Button>
           </Link>
           <Link href="/shop">
             <Button variant="outline">Continue Shopping</Button>

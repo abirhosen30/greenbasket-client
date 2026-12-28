@@ -31,6 +31,13 @@ export function Navbar() {
         ? "/manager"
         : "/dashboard";
 
+  const profileHref =
+    user?.role === "ADMIN"
+      ? "/admin/profile"
+      : user?.role === "MANAGER"
+        ? "/manager/profile"
+        : "/profile";
+
   const handleLogout = async () => {
     try {
       await authClient.signOut();
@@ -147,7 +154,7 @@ export function Navbar() {
                     Dashboard
                   </Link>
                   <Link
-                    href="/profile"
+                    href={profileHref}
                     onClick={() => setDropdownOpen(false)}
                     className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[var(--gb-text-primary)] hover:bg-[var(--gb-surface-muted)]"
                   >
@@ -222,7 +229,7 @@ export function Navbar() {
           ) : (
             <div className="border-t border-[var(--gb-border)] pt-2 space-y-1">
               <Link
-                href="/profile"
+                href={profileHref}
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-xl px-3 py-2 text-sm text-[var(--gb-text-primary)] hover:bg-[var(--gb-surface-muted)]"
               >

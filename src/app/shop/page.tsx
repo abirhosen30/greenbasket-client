@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Search, SlidersHorizontal } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import * as React from "react";
 import { AiAssistantDrawer } from "@/components/ai/AiAssistantDrawer";
@@ -15,9 +16,11 @@ import { ProductCardSkeleton } from "@/components/ui/Skeleton";
 import { useCart } from "@/hooks/useCart";
 import { apiFetch } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/store/useAuthStore";
 import type { ApiResponse, Category, Product } from "@/types";
 
 function ShopContent() {
+  const user = useAuthStore((s) => s.user);
   const searchParams = useSearchParams();
   const initialCat = searchParams.get("category") || "all";
   const initialOnSale = searchParams.get("onSale") === "true";
@@ -89,6 +92,15 @@ function ShopContent() {
               : "Browse fresh products from local partner stores"}
           </p>
         </div>
+        {user?.role === "ADMIN" || user?.role === "MANAGER" ? (
+          <Link
+            href={user.role === "ADMIN" ? "/admin" : "/manager"}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gb-border)] bg-[var(--gb-surface)] px-4 py-2 text-xs font-medium text-[var(--gb-text-primary)] hover:bg-[var(--gb-surface-muted)]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to {user.role === "ADMIN" ? "Admin" : "Manager"} Dashboard
+          </Link>
+        ) : null}
       </div>
 
       {/* Search, Sort & Advanced Filters */}

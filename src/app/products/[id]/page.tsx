@@ -87,13 +87,24 @@ export default function ProductDetailsPage() {
       <Navbar />
 
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link
-          href="/shop"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--gb-text-secondary)] hover:text-[var(--gb-primary)]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Shop
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--gb-text-secondary)] hover:text-[var(--gb-primary)]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Shop
+          </Link>
+          {user.role === "ADMIN" || user.role === "MANAGER" ? (
+            <Link
+              href={user.role === "ADMIN" ? "/admin" : "/manager"}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gb-border)] bg-[var(--gb-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--gb-text-primary)] hover:bg-[var(--gb-surface-muted)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to {user.role === "ADMIN" ? "Admin" : "Manager"} Dashboard
+            </Link>
+          ) : null}
+        </div>
 
         {productQuery.isLoading ? (
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">

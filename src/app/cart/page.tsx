@@ -121,13 +121,24 @@ export default function CartAndCheckoutPage() {
               Review your items, enter delivery details, and choose your payment method.
             </p>
           </div>
-          <Link
-            href="/shop"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--gb-primary)] hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Continue Shopping
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            {user?.role === "ADMIN" || user?.role === "MANAGER" ? (
+              <Link
+                href={user.role === "ADMIN" ? "/admin" : "/manager"}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--gb-border)] bg-[var(--gb-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--gb-text-primary)] hover:bg-[var(--gb-surface-muted)]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to {user.role === "ADMIN" ? "Admin" : "Manager"} Dashboard
+              </Link>
+            ) : null}
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--gb-primary)] hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Continue Shopping
+            </Link>
+          </div>
         </div>
 
         {!isHydrated ? (

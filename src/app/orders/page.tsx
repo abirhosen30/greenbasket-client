@@ -4,7 +4,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import * as React from "react";
 import { toast } from "sonner";
+import { ADMIN_NAV } from "@/app/admin/page";
 import { CUSTOMER_NAV } from "@/app/dashboard/page";
+import { MANAGER_NAV } from "@/app/manager/page";
 import { DashboardShell } from "@/components/layout/DashboardShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -13,11 +15,26 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { ConfirmDialog } from "@/components/ui/Modal";
 import { apiFetch } from "@/lib/api";
 import { formatCurrency, formatPaymentStatus } from "@/lib/utils";
+import { useAuthStore } from "@/store/useAuthStore";
 import type { ApiResponse, Order } from "@/types";
 
 export default function CustomerOrdersPage() {
+  const user = useAuthStore((s) => s.user);
   const queryClient = useQueryClient();
   const [cancelTarget, setCancelTarget] = React.useState<Order | null>(null);
+
+  const navItems =
+    user?.role === "ADMIN"
+      ? ADMIN_NAV
+      : user?.role === "MANAGER"
+        ? MANAGER_NAV
+        : CUSTOMER_NAV;
+  const roleLabel =
+    user?.role === "ADMIN"
+      ? "Platform Admin"
+      : user?.role === "MANAGER"
+        ? "Store Manager"
+        : "Customer Portal";
 
   const ordersQuery = useQuery({
     queryKey: ["orders", "my"],
@@ -53,17 +70,26 @@ export default function CustomerOrdersPage() {
   return (
     <DashboardShell
       allowedRoles={["CUSTOMER", "MANAGER", "ADMIN"]}
-      roleLabel="Customer Portal"
-      navItems={CUSTOMER_NAV}
+      roleLabel={roleLabel}
+      navItems={navItems}
     >
       <div className="space-y-6">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold text-[var(--gb-text-primary)] sm:text-3xl">
-            My Orders
-          </h1>
-          <p className="mt-1 text-sm text-[var(--gb-text-secondary)]">
-            View order history, payment status, and live fulfillment progress.
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="font-serif text-2xl font-semibold text-[var(--gb-text-primary)] sm:text-3xl">
+              My Orders
+            </h1>
+            <p className="mt-1 text-sm text-[var(--gb-text-secondary)]">
+              View order history, payment status, and live fulfillment progress.
+            </p>
+          </div>
+          {user?.role === "ADMIN" || user?.role === "MANAGER" ? (
+            <Link href={user.role === "ADMIN" ? "/admin" : "/manager"}>
+              <Button variant="outline" size="sm">
+                Back to {user.role === "ADMIN" ? "Admin" : "Manager"} Dashboard
+              </Button>
+            </Link>
+          ) : null}
         </div>
 
         {ordersQuery.isLoading ? (
